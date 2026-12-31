@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceafa">
+<title>A Little New Year Surprise | 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #203b5b;
+  --blue: #729bc2;
+  --ice: #e8f2fc;
+  --silver: #d5e1ee;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--navy);
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff 0%, #e9f3fd 35%, #a9c8e5 100%);
+}
+
+/* BACKGROUND */
+
+.background-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: #ffffff66;
+  filter: blur(100px);
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .8;
+  text-shadow: 0 0 10px #8bbce5;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* STARS */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  animation: twinkle 3s ease-in-out infinite alternate;
+  text-shadow: 0 0 12px white;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* LAYOUT */
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.scene {
+  width: 100%;
+  max-width: 510px;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #7292b0;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 8vw, 45px);
+  line-height: 1.35;
+  font-weight: 400;
+  color: #274b70;
+}
+
+.subtitle {
+  font-size: 12px;
+  font-weight: 300;
+  color: #607e9c;
+  line-height: 2;
+  margin: 18px 0 25px;
+}
+
+.year {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 17vw, 100px);
+  font-weight: 500;
+  letter-spacing: 8px;
+  background: linear-gradient(120deg, #789bbd, #ffffff, #7196bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 8px #7399b833);
+  margin: 5px 0;
+}
+
+.gift {
+  font-size: 75px;
+  margin: 20px 0;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 15px #6388ad44);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  border: 1px solid #fff;
+  border-radius: 40px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #628db7, #a7c9e9);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #547ba955;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #547ba977;
+}
+
+.footer {
+  margin-top: 40px;
+  color: #7795b2;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* ENVELOPE */
+
+#envelopeScene {
+  display: none;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 240px;
+  height: 165px;
+  margin: 65px auto 40px;
+  perspective: 900px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #91b5d8;
+  border-radius: 5px;
+  box-shadow: 0 18px 35px #42678d44;
+}
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c4d9ed;
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .9s ease;
+}
+
+.envelope::after {
+  content: '✦';
+  position: absolute;
+  left: 108px;
+  top: 65px;
+  color: white;
+  font-size: 25px;
+  z-index: 4;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #a9c8e5;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  width: 205px;
+  height: 125px;
+  left: 17px;
+  top: 20px;
+  border-radius: 5px;
+  background: white;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  color: #658bb2;
+  transition: transform 1s ease, z-index .1s .5s;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-115px);
+  z-index: 5;
+}
+
+/* FINAL CARD */
+
+#newYearCard {
+  display: none;
+  width: 100%;
+  max-width: 490px;
+  padding: 38px 28px;
+  text-align: center;
+  border: 1px solid #fff;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #ffffffed, #eaf3fcf5);
+  box-shadow: 0 25px 70px #456b9230;
+  animation: reveal 1.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#newYearCard::before,
+#newYearCard::after {
+  content: '✧';
+  position: absolute;
+  font-size: 55px;
+  color: #c3d7e9;
+  opacity: .5;
+}
+
+#newYearCard::before {
+  top: 12px;
+  left: 15px;
+}
+
+#newYearCard::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-label {
+  color: #7797b5;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.card-decoration {
+  margin: 20px 0;
+  font-size: 25px;
+  letter-spacing: 5px;
+}
+
+.card-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(49px, 11vw, 68px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #648db6;
+  margin: 12px 0 0;
+}
+
+.card-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 37px;
+  letter-spacing: 9px;
+  color: #9bb8d2;
+  margin: 5px 0 22px;
+}
+
+.card-message {
+  font-size: 11.5px;
+  font-weight: 300;
+  color: #506d89;
+  line-height: 2.1;
+  margin: 20px 0;
+}
+
+.card-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #7395b7;
+  font-size: 14px;
+  line-height: 1.9;
+  padding: 19px 10px;
+  border-top: 1px solid #d4e1ed;
+  border-bottom: 1px solid #d4e1ed;
+  margin: 23px 0;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #6289b1;
+  margin: 15px 0;
+}
+
+.card-bottom {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #91a9c0;
+  margin-top: 22px;
+}
+
+/* MUSIC */
+
+.music-box {
+  margin-top: 27px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #e4eef8;
+}
+
+.music-title {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #587a9c;
+}
+
+.music-status {
+  font-size: 9px;
+  color: #7b94ad;
+  margin: 7px 0;
+}
+
+.music-box button {
+  padding: 10px 18px;
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+/* AUTOPLAY NOTICE */
+
+#musicNotice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 30px);
+  padding: 12px 18px;
+  border: 1px solid white;
+  border-radius: 30px;
+  background: #ffffffed;
+  color: #42658a;
+  box-shadow: 0 5px 20px #456b9225;
+  font-size: 10px;
+  text-align: center;
+  display: none;
+}
+
+@media(max-width: 400px) {
+  #newYearCard {
+    padding: 32px 20px;
+  }
+
+  .card-message {
+    font-size: 10.5px;
+  }
+
+  .card-quote {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div id="snow"></div>
+<div id="stars"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop autoplay playsinline>
+  <source src="peaceful-guitar.mp3" type="audio/mpeg">
+</audio>
+
+<div id="musicNotice">
+  ♪ Tap anywhere to enjoy the peaceful guitar music 🤍
+</div>
+
+<main class="container">
+
+  <!-- OPENING -->
+
+  <section class="scene" id="welcome">
+
+    <p class="eyebrow">A New Beginning · 2027</p>
+
+    <h1>A New Chapter<br>Awaits...</h1>
+
+    <p class="subtitle">
+      Another year, another beautiful journey.<br>
+      And a little surprise is waiting for you.
+    </p>
+
+    <div class="year">2027</div>
+
+    <div class="gift">🎁</div>
+
+    <button onclick="startSurprise()">
+      OPEN YOUR SURPRISE ✨
+    </button>
+
+    <p class="footer">
+      MADE WITH LOVE · A LITTLE WISH FOR YOU
+    </p>
+
+  </section>
+
+  <!-- ENVELOPE -->
+
+  <section class="scene" id="envelopeScene">
+
+    <p class="eyebrow">A Little Message For You</p>
+
+    <h1>Something Special<br>Is Waiting...</h1>
+
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="letter">With Love ♡</div>
+        <div class="envelope-front"></div>
+      </div>
+    </div>
+
+    <p class="subtitle">
+      A little wish, wrapped with love...
+    </p>
+
+  </section>
+
+  <!-- GREETING CARD -->
+
+  <section id="newYearCard">
+
+    <p class="card-label">
+      A New Year · A Fresh Beginning
+    </p>
+
+    <div class="card-decoration">
+      ✧ ❄ ✦ ❄ ✧
+    </div>
+
+    <h2 class="card-title">Happy New Year!</h2>
+
+    <div class="card-year">2027</div>
+
+    <p class="card-message">
+
+      HEYOOO
+
+      <br><br>
+
+      2026 bukan tahun yang mudah, but you did it!
+      Kamu berhasil melewatinya dengan sangat baik.
+      Selamat atas pencapaian yang telah kamu raih!
+      dan dibalik itu semua, seperti kata pepatah
+      "tak ada gading yang tak retak" mungkin terdapat
+      kegagalan, masalah, tantangan, atau
+      situasi yang bikin kamu pengen nangis, bahkan
+      momen-momen yang tidak mengenakan disepanjang 
+      tahun ini. Belajarlah dari hal-hal tersebut dan 
+      percayalah bahwa Tuhan tidak pernah menyerah dengan 
+      hidupmu! therefore, jangan patah semangat!
+      seperti kutipan lagu Try Everything yang berkata:
+      "Birds don't just fly, they fall down and get up"
+      "Nobody learns without gettin' it wrong"
+
+
+      <br><br>
+
+      Semoga di tahun yang baru ini, you can be a better
+      person of yourself. May you have the courage to chase 
+      your dreams, the strength to overcome every challenge, 
+      and the wisdom to appreciate every little blessing 
+      along the way.
+
+      <br><br>
+
+      Dan yaa, I want to say sorryy if I did anything that
+      hurt your feelings, baik itu lewat perbuatan atau 
+      tutur kata, aku minta maaf yaa.
+      Last, Terima kasih sudah menjadi bagian dari
+      cerita di tahun sebelumnya. Here's to
+      another year of growing, learning,
+      and creating wonderful memories!
+
+    </p>
+
+    <div class="card-quote">
+      Psalm 91
+
+      <br><br>
+
+      May God guide every step you take
+      and fill the year ahead with His grace.
+    </div>
+
+    <div class="card-decoration">
+      🤍 ✧ ❄ ✧ 🤍
+    </div>
+
+    <p class="signature">
+      With warm wishes, Niki ♡
+    </p>
+
+    <p class="card-bottom">
+      CHEERS TO NEW BEGINNINGS · 2027
+    </p>
+
+    <div class="music-box">
+      <p class="music-title">
+        ♫ A PEACEFUL MOMENT FOR YOU
+      </p>
+
+      <p class="music-status" id="musicStatus">
+        Enjoy the melody...
+      </p>
+
+      <button id="musicButton" onclick="toggleMusic()">
+        ❚❚ PAUSE MUSIC
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+// SNOW EFFECT
+
+const snowContainer = document.getElementById('snow');
+
+for (let i = 0; i < 65; i++) {
+  const snow = document.createElement('span');
+  snow.className = 'snowflake';
+  snow.innerHTML = Math.random() > .5 ? '❄' : '•';
+
+  snow.style.left = Math.random() * 100 + '%';
+  snow.style.fontSize = (Math.random() * 12 + 6) + 'px';
+  snow.style.animationDuration = (Math.random() * 8 + 6) + 's';
+  snow.style.animationDelay = (Math.random() * 10) + 's';
+
+  snowContainer.appendChild(snow);
+}
+
+// TWINKLING STARS
+
+const starContainer = document.getElementById('stars');
+
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = '✦';
+
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (Math.random() * 9 + 5) + 'px';
+  star.style.animationDelay = Math.random() * 4 + 's';
+
+  starContainer.appendChild(star);
+}
+
+// ENVELOPE ANIMATION
+
+function startSurprise() {
+
+  document.getElementById('welcome').style.display = 'none';
+
+  const envelopeScene =
+    document.getElementById('envelopeScene');
+
+  envelopeScene.style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('envelope')
+      .classList.add('open');
+  }, 500);
+
+  setTimeout(() => {
+
+    envelopeScene.style.display = 'none';
+
+    document.getElementById('newYearCard')
+      .style.display = 'block';
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+  }, 2400);
+}
+
+// BACKGROUND MUSIC
+
+const music = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicButton');
+const musicStatus = document.getElementById('musicStatus');
+const musicNotice = document.getElementById('musicNotice');
+
+let isPlaying = false;
+
+async function playMusic() {
+  try {
+    await music.play();
+
+    isPlaying = true;
+    musicButton.textContent = '❚❚ PAUSE MUSIC';
+    musicStatus.textContent = 'Now playing · Peaceful guitar ♡';
+    musicNotice.style.display = 'none';
+
+  } catch (error) {
+
+    isPlaying = false;
+    musicStatus.textContent = 'Music is waiting for your permission ♡';
+    musicButton.textContent = '▶ PLAY MUSIC';
+
+    musicNotice.style.display = 'block';
+  }
+}
+
+function toggleMusic() {
+
+  if (isPlaying) {
+
+    music.pause();
+    isPlaying = false;
+
+    musicButton.textContent = '▶ PLAY MUSIC';
+    musicStatus.textContent = 'Music paused';
+
+  } else {
+
+    playMusic();
+
+  }
+}
+
+// TRY AUTOPLAY IMMEDIATELY
+
+window.addEventListener('load', () => {
+  playMusic();
+});
+
+// FALLBACK FOR BROWSERS THAT BLOCK AUTOPLAY
+
+function enableMusicOnce() {
+  if (!isPlaying) {
+    playMusic();
+  }
+
+  document.removeEventListener('pointerdown', enableMusicOnce);
+  document.removeEventListener('keydown', enableMusicOnce);
+}
+
+document.addEventListener('pointerdown', enableMusicOnce);
+document.addEventListener('keydown', enableMusicOnce);
+
+music.addEventListener('ended', () => {
+  isPlaying = false;
+});
+
+</script>
+
+</body>
+</html>
